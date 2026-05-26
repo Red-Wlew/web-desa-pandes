@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Desa Pandes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="nav container">
+            <div class="logo-container">
+                <img src="asset/gambar/Logo pandes.png" class="logo-img">
+                <span class="logo-text">DESA PANDES</span>
+                <small>Kabupaten Klaten</small>
+            </div>
+
+            <button class="menu-toggle" id="menu-btn">☰</button>
+
+            <nav id="nav-menu">
+                <a href="index.html">Home</a>
+                <a href="profil.html">Profil</a>
+                <a href="galeri.html">Galeri</a>
+                <a href="#" class="active">Unduhan</a>
+                <a href="UMKM.html">UMKM</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+    <section id="unduhan" class="unduhan container">
+        <div class="section-title">
+            <h2>Pusat Unduhan Dokumen</h2>
+            <div class="line"></div>
+        </div>
+        <p class="unduhan-subtitle">Silakan unduh dokumen resmi dan flyer informasi Pemerintah Desa di bawah ini:</p>
+        
+        <div class="download-grid">
+            
+            <div class="top-column">
+                <div class="download-card card-poster">
+                    <div class="card-preview">
+                        <img src="asset/gambar/Flyer event.jpg" alt="flyer_event" class="preview-img">
+                    </div>
+                    <a href="asset/gambar/event.jpg" download="flyer_event.png" class="btn btn-download">
+                        download-Flyer event mendatang
+                    </a>
+                </div>
+
+                <div class="download-card card-poster">
+                    <div class="card-preview">
+                        <img src="asset/gambar/Potensi desa.jpg" alt="potensi_desa" class="preview-img">
+                    </div>
+                    <a href="asset/gambar/Potensi desa.jpg" download="Potensi.png" class="btn btn-download">
+                        download-potensi desa
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="bottom-column">
+                <div class="download-card card-surat">
+                    <a href="asset/pdf/SURAT PEMBERITAHUAN Nomor.pdf" download="pengumuman_desa.pdf" class="btn btn-download">
+                        download-Surat Pemberitahuan
+                    </a>
+                </div>
+            </div>
+    </section>
+</main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 Pemerintah Desa Pandes.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

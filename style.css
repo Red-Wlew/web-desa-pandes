@@ -1,0 +1,795 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    color: #333;
+    background-color: #f4f6f8;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10px 20px;
+}
+
+header {
+    background-color: #1e5631;
+    padding: 12px 0;
+    position: sticky;
+    top: 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 998;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+nav a {
+    color: #e2f0d9;
+    text-decoration: none;
+    padding: 6px 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+nav a:hover, 
+nav a.active {
+    color: #fff;
+    background-color: #2d7f45;
+    border-radius: 4px;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center; 
+    gap: 10px;
+    color: #ffffff;
+}
+
+.logo-img {
+    width: 45px;
+    height: auto;
+    background-color: #ffffff;
+    padding: 3px;
+    border-radius: 10px;
+}
+
+.logo-text {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    display: block;
+}
+
+.logo-container small {
+    font-size: 11px;
+    color: #d1e7dd;
+    display: block;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+section {
+    padding: 60px 0;
+}
+
+.section-title{
+    text-align: center;
+    margin-bottom: 40px;
+    margin-top: 20px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    color: #1e5631;
+    margin-bottom: 10px;
+}
+
+.section-title .line {
+    width: 70px;
+    height: 4px;
+    background-color: #2d7f45;
+    margin: 0 auto;
+    border-radius: 2px;
+}
+
+/* --- MODIFIKASI HERO SLIDER --- */
+.hero {
+    position: relative; /* Menjadi patokan untuk posisi slide dan tombol */
+    height: 65vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    overflow: hidden; /* Menyembunyikan gambar yang sedang tidak aktif */
+}
+
+/* Membungkus semua slide */
+.hero-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Di bawah teks kontent */
+}
+
+/* Pengaturan masing-masing gambar slide */
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out; /* Efek transisi halus saat bergeser */
+}
+
+/* Slide yang sedang aktif/muncul */
+.slide.active {
+    opacity: 1;
+}
+
+/* Memastikan konten teks berada di depan gambar */
+.hero-content {
+    position: relative;
+    z-index: 2; 
+    width: 100%;
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.4);
+    color: white;
+    border: none;
+    font-size: 24px;
+    padding: 12px 16px;
+    cursor: pointer;
+    z-index: 3;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.slider-btn:hover {
+    background-color: rgba(45, 127, 69, 0.8);
+}
+
+.prev-btn {
+    left: 20px;
+}
+
+.next-btn {
+    right: 20px;
+}
+
+.hero h2 {
+    font-size: 29px;
+    font-weight: 300;
+    color: #d1e7dd;
+}
+
+.hero h1 {
+    font-size: 51px;
+    margin: 10px 0;
+    font-weight: 700;
+}
+
+.jelajahi{
+    background-color: #ffffff;
+    padding: 0px;
+}
+
+.jelajahi-wrapper {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.jelajahi-text {
+    flex: 1;
+    text-align: center;
+}
+
+.jelajahi-text h2 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #2d7f45;
+    margin-bottom: 16px;
+}
+
+.jelajahi-text p {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.7;
+}
+
+.jelajahi-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    min-width: 0;
+}
+
+.jelajahi-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 30px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: all 0.3s ease;
+}
+
+.jelajahi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+
+.jelajahi-icon {
+    font-size: 52px;
+}
+
+.jelajahi-label {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #444;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    margin-top: 15px;
+}
+
+.btn-secondary:hover {
+    background-color: #ffffff;
+    color: #1e5631;
+}
+
+.profil {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-top: 30px;
+}
+
+.profil-text h3 {
+    color: #1e5631;
+    margin-bottom: 15px;
+}
+
+.profil-text p {
+    margin-bottom: 15px;
+}
+
+.galeri-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.galeri-card {
+    background: #fff;
+    aspect-ratio: 4/3;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    width: 100%;
+}
+
+.galeri-card img {
+    width: 100%;
+    object-fit: cover;
+    height: 100%;
+    display: block;
+    transition: transform 0.3s ease;
+    
+}
+
+.galeri-more{
+    text-align: right;
+    margin-top: 12px;
+}
+
+.btn-selengkapnya {
+    display: inline-block;
+    margin-top: 6px;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.6);
+    color: #fff;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+.btn-selengkapnya:hover {
+    background: rgba(255,255,255,0.35);
+    color: #fff;
+}
+
+.detail-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px 60px;
+}
+.detail-container img {
+    width: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+    max-height: 480px;
+    display: block;
+}
+.detail-info {
+    margin-top: 24px;
+}
+.detail-info h2 {
+    font-size: 26px;
+    color: #1e5631;
+    margin-bottom: 6px;
+}
+.detail-tanggal {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 16px;
+}
+.detail-info p {
+    font-size: 15px;
+    color: #444;
+    line-height: 1.8;
+}
+.btn-kembali {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: #1e5631;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+.btn-kembali:hover {
+    text-decoration: underline;
+}
+
+.btn-more {
+    display: inline-block;
+    font-size: 14px;
+    color: #1a4a2e;
+    border: 1.5px solid #1a4a2e;
+    padding: 5px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.unduhan-subtitle {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #666;
+}
+
+.download-grid {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: stretch;
+    width: 100%;
+}
+
+.top-column{
+    display: flex;
+    flex: 2;
+    gap: 20px;
+}
+
+.bottom-column{
+    display: flex;
+    flex: 1;
+    margin-top: 20px;
+}
+
+.download-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    text-align: center;
+    border-top: 4px solid #1e5631;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.card-preview {
+    background-color: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 0px;
+    margin-bottom: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.preview-img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card-poster .card-preview {
+    aspect-ratio: 1 / 1.414;
+}
+
+.card-surat .card-preview {
+    aspect-ratio: 1 / 1.414;
+    height: 100%;
+}
+
+.preview-text {
+    font-size: 16px;
+    font-weight: bold;
+    color: #555;
+    text-transform: lowercase;
+}
+
+.btn-download {
+    background-color: #1e5631;
+    color: white;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 3px 6px rgba(30,86,49,0.2);
+    text-transform: lowercase;
+}
+
+.btn-download:hover {
+    background-color: #2d7f45;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(45,127,69,0.3);
+}
+
+.map-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: solid #4a5e3a;
+    background-color: #4a5e3a;
+}
+
+.map-card{
+    display: flex;
+    flex-direction: column;
+}
+
+.map-header{
+    background-color: #4a5e3a;
+    color: #fff;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 12px 16px;
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+.photo-grid{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12;
+    width: 100%;
+}
+
+.photo-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.08);
+    background: #fff;
+    min-width: 0;
+}
+
+.photo-card img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+}
+
+.photo-info {
+    background-color: #1e5631;
+    color: #fff;
+    text-align: center;
+    padding: 10px 8px;
+    line-height: 1.4;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.photo-role {
+    font-size: 11px;
+    color: #a8d5b5;
+    margin-bottom: 2px;
+}
+
+.photo-name {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.data-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    border-top: solid 5px  #4a5e3a;
+    border-radius: 8px;
+    text-align: left;
+    padding: 5px 5px;
+    font-size: 17px;
+    margin-bottom: 14px;
+}
+
+.galeri-page-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 2fr);
+    gap: 8px;
+}
+
+.galeri-page-card {
+    position: relative;
+    aspect-ratio: 4/3;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.galeri-page-card img {
+    width: 100%;
+    object-fit: cover;
+    height: 100%;
+    display: block;
+    transition: transform 0.3s ease;
+    
+}
+
+.galeri-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.75));
+    color: #fff;
+    padding: 20px 12px 12px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.galeri-page-card:hover .galeri-overlay {
+    opacity: 1;
+}
+
+.galeri-overlay h4 {
+    font-size: 13px;
+    margin-bottom: 2px;
+}
+
+.galeri-overlay p {
+    font-size: 11px;
+    color: #ccc;
+}
+
+.galeri-page-card:hover{
+    transform: scale(1.02);
+}
+
+.umkm-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 20px;
+}
+
+.umkm-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+  display: flex;
+  flex-direction: column;
+}
+
+.umkm-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.umkm-info {
+  padding: 16px;
+  text-align: center;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.umkm-name {
+  font-size: 18px;
+  font-weight: bold;
+  color: #222;
+  margin-bottom: 6px;
+}
+
+.umkm-price {
+  font-size: 16px;
+  color: #333;
+  
+}
+
+.umkm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 16px;
+}
+
+.btn-action {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  transition: opacity 0.2s;
+}
+
+.btn-action:hover {
+  opacity: 0.85;
+}
+
+.btn-beli{ 
+    background-color: #22c55e;
+}
+
+footer {
+    background-color: #153e22;
+    color: #d1e7dd;
+    text-align: center;
+    padding: 25px 0;
+    margin-top: 60px;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 90px;
+        left: 0;
+        background-color: #1e5631;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        gap: 0;
+        z-index: 999;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    nav a {
+        display: block;
+        padding: 15px;
+        text-align: center;
+        border-bottom: 1px solid #2d7f45;
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .jelajahi-wrapper {
+        flex-direction: column;
+    }
+
+    .galeri-grid{
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    }
+
+    .download-grid {
+        flex-direction: column;
+    }
+
+    .left-column {
+        flex-direction: column;
+    }
+    
+    .left-column, .right-column {
+        width: 100%;
+    }
+    
+    .download-card {
+        width: 100%;
+    }
+
+    .map-grid{
+        grid-template-columns: 1fr;
+    }
+
+    .galeri-page-grid{
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .umkm-grid{
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .slider-btn {
+        padding: 8px 12px;
+        font-size: 18px;
+    }
+}
